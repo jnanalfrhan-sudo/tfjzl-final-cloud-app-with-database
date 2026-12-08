@@ -4,21 +4,46 @@ from django.conf.urls.static import static
 from . import views
 
 app_name = 'onlinecourse'
+
 urlpatterns = [
-    # route is a string contains a URL pattern
-    # view refers to the view function
-    # name the URL
-    path(route='', view=views.CourseListView.as_view(), name='index'),
+    # Course list
+    path(
+        route='',
+        view=views.CourseListView.as_view(),
+        name='index'
+    ),
+
+    # User registration and authentication
     path('registration/', views.registration_request, name='registration'),
     path('login/', views.login_request, name='login'),
     path('logout/', views.logout_request, name='logout'),
-    # ex: /onlinecourse/5/
-    path('<int:pk>/', views.CourseDetailView.as_view(), name='course_details'),
-    # ex: /enroll/5/
-    path('<int:course_id>/enroll/', views.enroll, name='enroll'),
 
-    # <HINT> Create a route for submit view
+    # Course details
+    path(
+        '<int:pk>/',
+        views.CourseDetailView.as_view(),
+        name='course_details'
+    ),
 
-    # <HINT> Create a route for show_exam_result view
+    # Enroll in a course
+    path(
+        '<int:course_id>/enroll/',
+        views.enroll,
+        name='enroll'
+    ),
 
- ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+    # Submit exam answers
+    path(
+        '<int:course_id>/submit/',
+        views.submit,
+        name='submit'
+    ),
+
+    # Show exam results
+    path(
+        '<int:course_id>/exam_result/<int:submission_id>/',
+        views.show_exam_result,
+        name='show_exam_result'
+    ),
+
+] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
